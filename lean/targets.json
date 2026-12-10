@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090206-00B8-lachmann-wiart-a5-ordered-continued-fraction-coefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Delta=[\\overline{a_0,a_1,\\ldots,a_{\\ell-1}}]$ be a real quadratic integer whose regular continued fraction is purely periodic. List the distinct partial quotients in a period as $w_1>w_2>\\cdots>w_m$, where $\\{w_1,\\ldots,w_m\\}=\\{a_0,\\ldots,a_{\\ell-1}\\}$.\n\nDoes every such $\\Delta$ satisfy\n$$\nn\\,w_n\\le a_0 \\qquad \\text{for every } 1\\le n\\le m?\n$$",
+          "title": "Lachmann–Wiart Conjecture A.5 on ordered continued-fraction coefficients",
+          "value": "The conjecture seeks a simultaneous bound on the distinct partial quotients in a period, with the bound decreasing as the rank increases. Theorem 4.4 gives an upper bound for each of the other coefficients in the least period."
+        },
+        "zh": {
+          "statement": "设 $\\Delta=[\\overline{a_0,a_1,\\ldots,a_{\\ell-1}}]$ 是正规连分数展开为纯周期的实二次代数整数。将一个周期中互异的部分商按降序排列为 $w_1>w_2>\\cdots>w_m$，其中 $\\{w_1,\\ldots,w_m\\}=\\{a_0,\\ldots,a_{\\ell-1}\\}$。\n\n是否对每个这样的 $\\Delta$ 都有\n$$\nn\\,w_n\\le a_0 \\qquad (1\\le n\\le m)?\n$$",
+          "title": "关于纯周期连分数部分商排名的 Lachmann–Wiart 猜想 A.5",
+          "value": "这条猜想试图同时界定同一周期内所有互异部分商的大小，且界随排名递减。原文定理 4.4 为最小周期内除首项外的每个部分商给出上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Lachmann",
+          "Jaspar Wiart"
+        ],
+        "locator": "Appendix A, Conjecture A.5, p. 28. The convention for the least period appears in §4, p. 13.",
+        "path": "README.md",
+        "prior_credit": "Thomas Lachmann and Jaspar Wiart posed Conjecture A.5. The fixed TrureTuring dossier records a counterexample and credits GPT Pro with supplying the candidate. It also cites an earlier posted proof of the same counterexample.",
+        "revision": "09e1a10676d70234118ed88523ef3ab291371be2",
+        "sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070"
+      },
+      "state": "preparing",
+      "target_digest": "61bf5470187b86b0c6002ac5136872f3a476c0bf38cab82c0677b4e4adbab319"
+    }
+  }
 }
