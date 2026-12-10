@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The irrationality hypothesis excludes both rational roots of reducible quadratics and integer inputs. The real carrier also excludes roots in the complex nonreal domain.",
+      "clause": "quadratic-integer",
+      "conclusion": "For every real quadratic integer with the required periodicity, the claim applies to each distinct digit of its period and compares its rank times the digit to the initial floor.",
+      "definitions": "The monic polynomial x² − t x + c has integer linear coefficient −t and integer constant coefficient c. Irrationality forces the root to have degree two.",
+      "dependencies": "The target imports Mathlib and uses its real and integer structures and Irrational predicate. The coefficient casts put the monic equation in the real carrier.",
+      "hypotheses": "The irrationality and monic polynomial hypotheses jointly express the source domain. The pure periodicity hypothesis is imposed by the complete quotient return in the next line.",
+      "nonvacuity": "The positive golden ratio is a root of x² − x − 1, is irrational and has the purely periodic regular expansion with digit 1, so the source domain is inhabited.",
+      "quantifiers": "Lean quantifies over every real x and takes integer witnesses t and c under that universal quantifier. The conjecture therefore covers every admissible quadratic integer.",
+      "scope_and_credit": "The domain belongs to Lachmann and Wiart’s A.5. Appendix A, Lemma A.1 also uses a monic polynomial with trace and constant coefficients for purely periodic quadratic integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict lower bound on period excludes the automatic zeroth return. A single-digit period is included, and a recurring tail with no return to x fails the return hypothesis.",
+      "clause": "pure-period",
+      "conclusion": "Deterministic iteration gives a periodic digit string from index zero upon return. Conversely, uniqueness of an infinite regular continued fraction identifies the shifted complete quotient with x when the entire digit string repeats from index zero.",
+      "definitions": "The zeroth complete quotient is x. Each iteration applies the reciprocal of the fractional part, and taking floors produces the regular continued-fraction digits.",
+      "dependencies": "The reduction uses Int.fract on the reals, the reciprocal in the complete quotient recurrence and uniqueness of infinite regular continued-fraction expansions of irrational reals.",
+      "hypotheses": "The equation at the chosen positive period returns to x itself. The recurrence preserves irrationality because each step subtracts an integer and inverts a nonzero irrational real.",
+      "nonvacuity": "For the golden ratio x, subtracting the initial digit 1 gives x − 1 and its reciprocal is x. The hypothesis admits the positive return length one.",
+      "quantifiers": "Lean takes every positive natural return length of the complete quotient orbit starting at x. Pure periodicity gives at least one such length, and the resulting digit set is independent of that choice.",
+      "scope_and_credit": "Section 4 on page 13 chooses the minimal period. Division with remainder by the least positive return shows that any positive return is a multiple of it. Repeating the least block preserves its set of digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the greatest digit the filter is empty and the rank is one. For the smallest digit it contains all other members and its cardinality plus one is the full set size.",
+      "clause": "distinct-digits-and-rank",
+      "conclusion": "For a member w written as wₙ in the paper’s order, the finite filter has cardinality n − 1. Thus the multiplier used by Lean is the same integer n that labels wₙ.",
+      "definitions": "Finset.image collects the integer floors without duplicates. Filtering by w < a retains exactly the distinct larger digits, whose cardinality plus one gives the one-based decreasing rank of w.",
+      "dependencies": "Finite-set image and filter, cardinality and the strict total order on the integers suffice for the rank calculation. Casting the count to the integers preserves its value.",
+      "hypotheses": "The digit block starts at index zero and ends before the first digit of the next chosen period. Its finset is taken only for a positive return length of the initial complete quotient.",
+      "nonvacuity": "Index zero lies in Finset.range period when period is positive, and its floor contributes a member. In the singleton case the rank and the set size both equal one.",
+      "quantifiers": "Lean quantifies over each w in the image of indices from zero through period minus one. In decreasing order these members correspond bijectively to the source ranks from one through the size of the set.",
+      "scope_and_credit": "A.5 defines C(Δ) as a set in Appendix A on page 28. The finite-set encoding implements its distinct values and the rank count adds no bounds on the length of the period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted and is attained at the sole rank of a single-digit period. The last distinct digit remains subject to the bound, and zero never occurs as a rank.",
+      "clause": "rank-inequality",
+      "conclusion": "Multiplying the paper’s inequality wₙ ≤ a₀/n by n > 0 gives n wₙ ≤ a₀ with the same weak inequality. The integer form preserves the comparison even when a₀/n is not integral.",
+      "definitions": "The left operand is the one-based rank cast to an integer, multiplied by the integer digit. The right operand is the floor of x, which is the initial partial quotient a₀.",
+      "dependencies": "The equivalence uses order-preserving casts from integers to reals and multiplication by a positive rank. The Lean statement itself uses only integer multiplication and order.",
+      "hypotheses": "The multiplication by rank is equivalent to the paper’s division bound because the rank is positive. The initial coefficient is the digit at index zero under the regular convention.",
+      "nonvacuity": "The frozen dossier records w₇ = 11 and a₀ = 75 for a purely periodic quadratic integer. In the registered inequality the corresponding comparison is 77 ≤ 75.",
+      "quantifiers": "The final inequality is required for each digit member after fixing any admissible x and positive return of its complete quotient orbit. This is the full rank range in A.5.",
+      "scope_and_credit": "Lachmann and Wiart posed the positive universal bound in 2021. The subsequent TrureTuring dossier supplies a counterexample to that bound, while the source registration preserves the direction of A.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8c521464704ea458aaa822627cbf84eda517886a50c1d990b1b04a4f8a31e88",
+  "repository": "lean4human/L4H-20261210-090206-00B8-lachmann-wiart-a5-ordered-continued-fraction-coefficients",
+  "reviewer_operation": "site-review-ESXqxB4m-FkPTBDtmUuoaSNON_AYDqsQ0r25Q4815Uo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix A, A.5 on page 28 and the least-period convention on page 13 identify the entire claim. The four clauses cover the quadratic-integer domain, the positive return from the initial term, the set of distinct digits with its one-based decreasing ranking, and the weak bound for every member. A nonminimal positive return covers repetitions of the least block and preserves its distinct set. Multiplication by the positive rank preserves the direction of the displayed inequality.",
+  "source_digest": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070",
+  "target_id": "proposition"
+}
