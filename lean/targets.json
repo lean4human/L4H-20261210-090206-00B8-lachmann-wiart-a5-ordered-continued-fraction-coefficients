@@ -24,6 +24,30 @@
           "value": "这条猜想试图同时界定同一周期内所有互异部分商的大小，且界随排名递减。原文定理 4.4 为最小周期内除首项外的每个部分商给出上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The least permissible period is one. The ranking begins at one and includes the smallest member, and duplicate digits contribute once. The weak bound allows equality.",
+        "correspondence": {
+          "conclusion": "For every digit in the period set, the product of that digit and its decreasing rank is at most the zeroth digit. Division by the positive rank gives the paper’s inequality.",
+          "correspondence": "The finite image discards repeated digits. The cardinality of the filter for strictly larger digits plus one recovers the unique rank of each member, so the quantified conclusions cover the same comparisons.",
+          "definitions": "The target expresses a real quadratic integer by irrationality and a monic integer quadratic. Its complete quotients iterate the reciprocal of the fractional part and their floors give the digits.",
+          "hypotheses": "A positive return to the original complete quotient encodes repetition from the first digit. Every positive return spans a whole number of least periods, preserving the set of digits.",
+          "reviewer": "site-review-ESXqxB4m-FkPTBDtmUuoaSNON_AYDqsQ0r25Q4815Uo",
+          "scope": "The registration is the full universal conjecture A.5 in arXiv v1. Theorem 4.4 supplies context on individual digits and the later dossier supplies a separate disproof direction.",
+          "source_statement": "In Appendix A, Conjecture A.5 claims that the nth largest member of the set of regular continued-fraction digits in one period of any purely periodic quadratic integer is at most a₀/n."
+        },
+        "dependencies": "The frozen Lean source imports Mathlib. The mathematical correspondence uses the regular continued-fraction recurrence, uniqueness of infinite expansions, finite-set operations and order arithmetic.",
+        "domains": "The input x is real and irrational, the monic polynomial coefficients are integers, the period is a positive natural number, and the digits and the final comparison are in the integers.",
+        "evidence": {
+          "audit_sha256": "c9b2eafc5d5d743258d5f7fb7f966803de5de16d0635b1e31d14d9512e1e905b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8c521464704ea458aaa822627cbf84eda517886a50c1d990b1b04a4f8a31e88"
+        },
+        "nonvacuity": "The golden ratio has the single-digit periodic block with digit 1 and is an irrational root of a monic integer quadratic. Its first rank gives an admissible instance.",
+        "preparer": "site-publication-09e1a10676d70234118ed88523ef3ab291371be2",
+        "reviewer": "site-review-ESXqxB4m-FkPTBDtmUuoaSNON_AYDqsQ0r25Q4815Uo",
+        "source_sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070",
+        "target_digest": "61bf5470187b86b0c6002ac5136872f3a476c0bf38cab82c0677b4e4adbab319"
+      },
       "source": {
         "authors": [
           "Thomas Lachmann",
@@ -35,7 +59,7 @@
         "revision": "09e1a10676d70234118ed88523ef3ab291371be2",
         "sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "61bf5470187b86b0c6002ac5136872f3a476c0bf38cab82c0677b4e4adbab319"
     }
   }

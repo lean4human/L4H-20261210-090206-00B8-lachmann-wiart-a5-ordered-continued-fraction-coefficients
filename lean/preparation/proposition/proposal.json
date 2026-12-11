@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real quadratic integer is an irrational root of a monic quadratic with integer coefficients.",
+      "id": "quadratic-integer",
+      "lean_fragment": "  ∀ x : ℝ, Irrational x →\n    (∃ t c : ℤ, x ^ 2 - (t : ℝ) * x + (c : ℝ) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pure periodicity means that the regular continued fraction repeats from its initial term $a_0=\\lfloor\\Delta\\rfloor$. A complete period block gives the same set of partial quotients as the least period.",
+      "id": "pure-period",
+      "lean_fragment": "∀ period : ℕ, 0 < period → lachmannWiartCompleteQuotient x period = x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the distinct partial quotients in a period as $w_1>w_2>\\cdots>w_m$, where $\\{w_1,\\ldots,w_m\\}=\\{a_0,\\ldots,a_{\\ell-1}\\}$.",
+      "id": "distinct-digits-and-rank",
+      "lean_fragment": "      let digits := (Finset.range period).image (fun i => ⌊lachmannWiartCompleteQuotient x i⌋)\n      ∀ w ∈ digits,\n        let larger := digits.filter (fun a => w < a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such $\\Delta$ satisfy\n$$\nn\\,w_n\\le a_0 \\qquad \\text{for every } 1\\le n\\le m?\n$$",
+      "id": "rank-inequality",
+      "lean_fragment": "((larger.card : ℤ) + 1) * w ≤ ⌊x⌋",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09e1a10676d70234118ed88523ef3ab291371be2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes an entire purely periodic regular continued fraction by a return of the complete quotient, and expresses the rank bound on the distinct digits of that period.",
+      "credit": "Thomas Lachmann and Jaspar Wiart stated Conjecture A.5 in arXiv:2109.11222v1 on 23 September 2021. The later TrureTuring dossier credits GPT Pro with supplying the counterexample candidate and links a posted proof of the same witness.",
+      "motivation": "Theorem 4.4 bounds individual digits after the initial coefficient. A.5 asks how large the distinct digits can be simultaneously, as a function of their decreasing rank.",
+      "statement": "Let $\\Delta=[\\overline{a_0,a_1,\\ldots,a_{\\ell-1}}]$ be a real quadratic integer whose regular continued fraction is purely periodic. List the distinct partial quotients in a period as $w_1>w_2>\\cdots>w_m$, where $\\{w_1,\\ldots,w_m\\}=\\{a_0,\\ldots,a_{\\ell-1}\\}$.\n\nDoes every such $\\Delta$ satisfy\n$$\nn\\,w_n\\le a_0 \\qquad \\text{for every } 1\\le n\\le m?\n$$",
+      "title": "Lachmann–Wiart Conjecture A.5 on ordered continued-fraction coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 命题以完全商回到起点表达正规连分数的纯周期性，再用严格较大的互异部分商个数确定排名，表达原猜想的乘积界。",
+      "credit": "Thomas Lachmann 与 Jaspar Wiart 于 2021 年 9 月 23 日在 arXiv:2109.11222v1 提出猜想 A.5。后续 TrureTuring 档案记载 GPT Pro 提供反例候选，并链接同一反例的公开论证。",
+      "motivation": "论文定理 4.4 给出最小周期内除首项外各部分商的上界。猜想 A.5 进一步问互异部分商能否同时满足依降序排名而递减的上界。",
+      "statement": "设 $\\Delta=[\\overline{a_0,a_1,\\ldots,a_{\\ell-1}}]$ 是正规连分数展开为纯周期的实二次代数整数。将一个周期中互异的部分商按降序排列为 $w_1>w_2>\\cdots>w_m$，其中 $\\{w_1,\\ldots,w_m\\}=\\{a_0,\\ldots,a_{\\ell-1}\\}$。\n\n是否对每个这样的 $\\Delta$ 都有\n$$\nn\\,w_n\\le a_0 \\qquad (1\\le n\\le m)?\n$$",
+      "title": "关于纯周期连分数部分商排名的 Lachmann–Wiart 猜想 A.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090206-00B8-lachmann-wiart-a5-ordered-continued-fraction-coefficients",
+  "review_scope": {
+    "boundary_cases": "The least permissible period is one. The ranking begins at one and includes the smallest member, and duplicate digits contribute once. The weak bound allows equality.",
+    "correspondence": {
+      "conclusion": "For every digit in the period set, the product of that digit and its decreasing rank is at most the zeroth digit. Division by the positive rank gives the paper’s inequality.",
+      "correspondence": "The finite image discards repeated digits. The cardinality of the filter for strictly larger digits plus one recovers the unique rank of each member, so the quantified conclusions cover the same comparisons.",
+      "definitions": "The target expresses a real quadratic integer by irrationality and a monic integer quadratic. Its complete quotients iterate the reciprocal of the fractional part and their floors give the digits.",
+      "hypotheses": "A positive return to the original complete quotient encodes repetition from the first digit. Every positive return spans a whole number of least periods, preserving the set of digits.",
+      "reviewer": "site-review-ESXqxB4m-FkPTBDtmUuoaSNON_AYDqsQ0r25Q4815Uo",
+      "scope": "The registration is the full universal conjecture A.5 in arXiv v1. Theorem 4.4 supplies context on individual digits and the later dossier supplies a separate disproof direction.",
+      "source_statement": "In Appendix A, Conjecture A.5 claims that the nth largest member of the set of regular continued-fraction digits in one period of any purely periodic quadratic integer is at most a₀/n."
+    },
+    "dependencies": "The frozen Lean source imports Mathlib. The mathematical correspondence uses the regular continued-fraction recurrence, uniqueness of infinite expansions, finite-set operations and order arithmetic.",
+    "domains": "The input x is real and irrational, the monic polynomial coefficients are integers, the period is a positive natural number, and the digits and the final comparison are in the integers.",
+    "nonvacuity": "The golden ratio has the single-digit periodic block with digit 1 and is an irrational root of a monic integer quadratic. Its first rank gives an admissible instance.",
+    "preparer": "site-publication-09e1a10676d70234118ed88523ef3ab291371be2",
+    "reviewer": "site-review-ESXqxB4m-FkPTBDtmUuoaSNON_AYDqsQ0r25Q4815Uo",
+    "source_sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070",
+    "target_digest": "61bf5470187b86b0c6002ac5136872f3a476c0bf38cab82c0677b4e4adbab319"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Lachmann",
+      "Jaspar Wiart"
+    ],
+    "locator": "Appendix A, Conjecture A.5, p. 28. The convention for the least period appears in §4, p. 13.",
+    "path": "README.md",
+    "prior_credit": "Thomas Lachmann and Jaspar Wiart posed Conjecture A.5. The fixed TrureTuring dossier records a counterexample and credits GPT Pro with supplying the candidate. It also cites an earlier posted proof of the same counterexample.",
+    "revision": "09e1a10676d70234118ed88523ef3ab291371be2",
+    "sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070"
+  },
+  "source_digest": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070",
+  "sources": {
+    "README.md": {
+      "sha256": "660bfd30a20291a98034dac185ba60c28477988d09fa76fcd7199c837c5f5070"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The complete quotient reached after the given number of regular continued-fraction steps. -/\nprivate noncomputable def lachmannWiartCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | n + 1 => lachmannWiartCompleteQuotient (Int.fract x)⁻¹ n\n\n/-- Lachmann–Wiart Conjecture A.5 for the distinct digits in a purely periodic block. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, Irrational x →\n    (∃ t c : ℤ, x ^ 2 - (t : ℝ) * x + (c : ℝ) = 0) →\n    ∀ period : ℕ, 0 < period → lachmannWiartCompleteQuotient x period = x →\n      let digits := (Finset.range period).image (fun i => ⌊lachmannWiartCompleteQuotient x i⌋)\n      ∀ w ∈ digits,\n        let larger := digits.filter (fun a => w < a)\n        ((larger.card : ℤ) + 1) * w ≤ ⌊x⌋\n",
+    "state": "preparing",
+    "target_digest": "61bf5470187b86b0c6002ac5136872f3a476c0bf38cab82c0677b4e4adbab319"
+  },
+  "target_id": "proposition"
+}
